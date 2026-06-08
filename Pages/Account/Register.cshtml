@@ -1,0 +1,12 @@
+﻿@page
+@model OnlineLibraryFinal.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Регистрация";
+}
+<form method="post">
+    <div class="mb-3"><label>Логин</label><input asp-for="User.Login" class="form-control" required /></div>
+    <div class="mb-3"><label>ФИО</label><input asp-for="User.FullName" class="form-control" required /></div>
+    <div class="mb-3"><label>Email</label><input asp-for="User.Email" class="form-control" required /></div>
+    <div class="mb-3"><label>Пароль</label><input asp-for="User.Password" type="password" class="form-control" required /></div>
+    <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+</form>

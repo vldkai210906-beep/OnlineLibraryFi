@@ -1,0 +1,26 @@
+﻿@page
+@model OnlineLibraryFinal.Pages.Books.IndexModel
+@{
+    ViewData["Title"] = "Каталог";
+}
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-6"><input type="text" name="search" class="form-control" placeholder="Поиск" value="@Model.Search" /></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-primary">Искать</button></div>
+</form>
+<div class="row">
+    @foreach (var book in Model.Books)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>@book.Title</h5>
+                    <p>Автор: @book.Author<br>Жанр: @(book.Genre ?? "-")<br>Год: @book.Year<br>Доступно: @book.AvailableCopies / @book.TotalCopies</p>
+                </div>
+                @if (User.Identity.IsAuthenticated && !User.IsInRole("admin") && book.AvailableCopies > 0)
+                {
+                    <div class="card-footer"><a asp-page="/Books/Take" asp-route-id="@book.Id" class="btn btn-success w-100">Взять</a></div>
+                }
+            </div>
+        </div>
+    }
+</div>

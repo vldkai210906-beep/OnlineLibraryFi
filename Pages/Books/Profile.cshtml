@@ -1,0 +1,26 @@
+﻿@page
+@model OnlineLibraryFinal.Pages.Books.ProfileModel
+@{
+    ViewData["Title"] = "Мои книги";
+}
+<h2>Мои книги</h2>
+<table class="table">
+    <thead><tr><th>Книга</th><th>Дата выдачи</th><th>Срок возврата</th><th>Статус</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var loan in Model.Loans)
+        {
+            <tr>
+                <td>@loan.Book?.Title</td>
+                <td>@loan.LoanDate.ToShortDateString()</td>
+                <td class="@(loan.DueDate < DateTime.Now ? "text-danger" : "")">@loan.DueDate.ToShortDateString()</td>
+                <td>@(loan.Status == "active" ? "Активна" : "Возвращена")</td>
+                <td>
+                    @if (loan.Status == "active")
+                    {
+                        <a asp-page="/Books/Return" asp-route-id="@loan.Id" class="btn btn-sm btn-warning">Вернуть</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

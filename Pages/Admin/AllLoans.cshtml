@@ -1,0 +1,21 @@
+﻿@page
+@model OnlineLibraryFinal.Pages.Admin.AllLoansModel
+@{
+    ViewData["Title"] = "Все выдачи";
+}
+<h2>Журнал выдач</h2>
+<table class="table">
+    <thead><tr><th>Читатель</th><th>Книга</th><th>Дата выдачи</th><th>Срок</th><th>Статус</th></tr></thead>
+    <tbody>
+        @foreach (var loan in Model.Loans)
+        {
+            <tr>
+                <td>@loan.User?.FullName</td>
+                <td>@loan.Book?.Title</td>
+                <td>@loan.LoanDate.ToShortDateString()</td>
+                <td>@loan.DueDate.ToShortDateString()</td>
+                <td>@(loan.Status == "active" ? "Активна" : $"Возвращена {loan.ReturnDate?.ToShortDateString()}")</td>
+            </tr>
+        }
+    </tbody>
+</table>

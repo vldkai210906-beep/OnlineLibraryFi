@@ -1,0 +1,15 @@
+﻿@page "{id:int}"
+@model OnlineLibraryFinal.Pages.Admin.EditBookModel
+@{
+    ViewData["Title"] = "Редактировать книгу";
+}
+<form method="post">
+    <input type="hidden" asp-for="Book.Id" />
+    <div class="mb-3"><label>Название</label><input asp-for="Book.Title" class="form-control" required /></div>
+    <div class="mb-3"><label>Автор</label><input asp-for="Book.Author" class="form-control" required /></div>
+    <div class="mb-3"><label>Жанр</label><input asp-for="Book.Genre" class="form-control" /></div>
+    <div class="mb-3"><label>Год</label><input asp-for="Book.Year" class="form-control" /></div>
+    <div class="mb-3"><label>Всего экземпляров</label><input asp-for="Book.TotalCopies" class="form-control" required /></div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a asp-page="/Admin/Index" class="btn btn-secondary">Отмена</a>
+</form>
